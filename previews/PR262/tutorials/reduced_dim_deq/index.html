@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Modelling Equilibrium Models with Reduced State Size · Deep Equilibrium Networks</title><meta name="title" content="Modelling Equilibrium Models with Reduced State Size · Deep Equilibrium Networks"/><meta property="og:title" content="Modelling Equilibrium Models with Reduced State Size · Deep Equilibrium Networks"/><meta property="twitter:title" content="Modelling Equilibrium Models with Reduced State Size · Deep Equilibrium Networks"/><meta name="description" content="Documentation for Deep Equilibrium Networks."/><meta property="og:description" content="Documentation for Deep Equilibrium Networks."/><meta property="twitter:description" content="Documentation for Deep Equilibrium Networks."/><meta property="og:url" content="https://docs.sciml.ai/DeepEquilibriumNetworks/stable/tutorials/reduced_dim_deq/"/><meta property="twitter:url" content="https://docs.sciml.ai/DeepEquilibriumNetworks/stable/tutorials/reduced_dim_deq/"/><link rel="canonical" href="https://docs.sciml.ai/DeepEquilibriumNetworks/stable/tutorials/reduced_dim_deq/"/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script><link href="../../assets/documentercitations/citations-hover.css" rel="stylesheet" type="text/css"/><link href="../../assets/documentercitations/citations.css" rel="stylesheet" type="text/css"/><link href="../../assets/favicon.ico" rel="icon" type="image/x-icon"/><script src="../../assets/documentercitations/citations-data.js"></script><script src="../../assets/documentercitations/citations-hover.js"></script><script src="../../assets/documentercitations/citations-backlinks.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><a class="docs-logo" href="../../"><img src="../../assets/logo.png" alt="Deep Equilibrium Networks logo"/></a><div class="docs-package-name"><span class="docs-autofit"><a href="../../">Deep Equilibrium Networks</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Home</a></li><li><span class="tocitem">Tutorials</span><ul><li><a class="tocitem" href="../basic_mnist_deq/">Training a Simple MNIST Classifier using Deep Equilibrium Models</a></li><li class="is-active"><a class="tocitem" href>Modelling Equilibrium Models with Reduced State Size</a></li></ul></li><li><a class="tocitem" href="../../api/">API References</a></li><li><a class="tocitem" href="../../references/">References</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Tutorials</a></li><li class="is-active"><a href>Modelling Equilibrium Models with Reduced State Size</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Modelling Equilibrium Models with Reduced State Size</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/SciML/DeepEquilibriumNetworks.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/SciML/DeepEquilibriumNetworks.jl/blob/main/docs/src/tutorials/reduced_dim_deq.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Modelling-Equilibrium-Models-with-Reduced-State-Size"><a class="docs-heading-anchor" href="#Modelling-Equilibrium-Models-with-Reduced-State-Size">Modelling Equilibrium Models with Reduced State Size</a><a id="Modelling-Equilibrium-Models-with-Reduced-State-Size-1"></a><a class="docs-heading-anchor-permalink" href="#Modelling-Equilibrium-Models-with-Reduced-State-Size" title="Permalink"></a></h1><p>Sometimes we want don&#39;t want to solve a root finding problem with the full state size. This will often be faster, since the size of the root finding problem is reduced. We will use the same MNIST example as before, but this time we will use a reduced state size.</p><pre><code class="language-julia hljs">using DeepEquilibriumNetworks, SciMLSensitivity, Lux, NonlinearSolve, OrdinaryDiffEq,
+      Random, Optimisers, Zygote, LinearSolve, Dates, Printf, Setfield, OneHotArrays
+using MLDatasets: MNIST
+using MLUtils: DataLoader, splitobs
+using LuxCUDA # For NVIDIA GPU support
+
+CUDA.allowscalar(false)
+ENV[&quot;DATADEPS_ALWAYS_ACCEPT&quot;] = true
+
+const cdev = cpu_device()
+const gdev = gpu_device()
+
+function loadmnist(batchsize, train_split)
+    N = 2500
+    dataset = MNIST(; split=:train)
+    imgs = dataset.features[:, :, 1:N]
+    labels_raw = dataset.targets[1:N]
+
+    # Process images into (H,W,C,BS) batches
+    x_data = Float32.(reshape(imgs, size(imgs, 1), size(imgs, 2), 1, size(imgs, 3)))
+    y_data = onehotbatch(labels_raw, 0:9)
+    (x_train, y_train), (x_test, y_test) = splitobs((x_data, y_data); at=train_split)
+
+    return (
+        # Use DataLoader to automatically minibatch and shuffle the data
+        DataLoader(collect.((x_train, y_train)); batchsize, shuffle=true),
+        # Don&#39;t shuffle the test data
+        DataLoader(collect.((x_test, y_test)); batchsize, shuffle=false))
+end</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">loadmnist (generic function with 1 method)</code></pre><p>Now we will define the construct model function. Here we will use Dense Layers and downsample the features using the <code>init</code> kwarg.</p><pre><code class="language-julia hljs">function construct_model(solver; model_type::Symbol=:regdeq)
+    down = Chain(FlattenLayer(), Dense(784 =&gt; 512, gelu))
+
+    # The input layer of the DEQ
+    deq_model = Chain(
+        Parallel(+,
+            Dense(128 =&gt; 64, tanh; use_bias=false, init_weight=truncated_normal(;
+                std=0.01)),   # Reduced dim of `128`
+            Dense(512 =&gt; 64, tanh; use_bias=false, init_weight=truncated_normal(;
+                std=0.01))),  # Original dim of `512`
+        Dense(64 =&gt; 64, tanh; use_bias=false, init_weight=truncated_normal(; std=0.01)),
+        Dense(64 =&gt; 128; use_bias=false, init_weight=truncated_normal(; std=0.01)))       # Return the reduced dim of `128`
+
+    if model_type === :skipdeq
+        init = Dense(512 =&gt; 128, tanh; use_bias=false, init_weight=truncated_normal(;
+            std=0.01))
+    elseif model_type === :regdeq
+        error(&quot;:regdeq is not supported for reduced dim models&quot;)
+    else
+        # This should preferably done via `ChainRulesCore.@ignore_derivatives`. But here
+        # we are only using Zygote so this is fine.
+        init = WrappedFunction(x -&gt; Zygote.@ignore(fill!(similar(x, 128, size(x, 2)), false)))
+    end
+
+    deq = DeepEquilibriumNetwork(deq_model, solver; init, verbose=false,
+        linsolve_kwargs=(; maxiters=10), maxiters=10)
+
+    classifier = Chain(Dense(128 =&gt; 128, gelu), Dense(128, 10))
+
+    model = Chain(; down, deq, classifier)
+
+    # For NVIDIA GPUs this directly generates the parameters on the GPU
+    rng = Random.default_rng() |&gt; gdev
+    ps, st = Lux.setup(rng, model)
+
+    # Warmup the forward and backward passes
+    x = randn(rng, Float32, 28, 28, 1, 2)
+    y = onehotbatch(rand(Random.default_rng(), 0:9, 2), 0:9) |&gt; gdev
+
+    @printf &quot;[%s] warming up forward pass\n&quot; string(now())
+    loss_function(model, ps, st, (x, y))
+    @printf &quot;[%s] warming up backward pass\n&quot; string(now())
+    Zygote.gradient(first ∘ loss_function, model, ps, st, (x, y))
+    @printf &quot;[%s] warmup complete\n&quot; string(now())
+
+    return model, ps, st
+end</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">construct_model (generic function with 1 method)</code></pre><p>Define some helper functions to train the model.</p><pre><code class="language-julia hljs">const logit_cross_entropy = CrossEntropyLoss(; logits=Val(true))
+const mse_loss = MSELoss()
+
+function loss_function(model, ps, st, (x, y))
+    ŷ, st = model(x, ps, st)
+    l1 = logit_cross_entropy(ŷ, y)
+    l2 = mse_loss(st.deq.solution.z_star, st.deq.solution.u0) # Add in some regularization
+    return l1 + eltype(l2)(0.01) * l2, st, (;)
+end
+
+function accuracy(model, ps, st, dataloader)
+    total_correct, total = 0, 0
+    st = Lux.testmode(st)
+    for (x, y) in dataloader
+        target_class = onecold(y)
+        predicted_class = onecold(first(model(x, ps, st)))
+        total_correct += sum(target_class .== predicted_class)
+        total += length(target_class)
+    end
+    return total_correct / total
+end
+
+function train_model(solver, model_type)
+    model, ps, st = construct_model(solver; model_type)
+
+    train_dataloader, test_dataloader = loadmnist(32, 0.8) |&gt; gdev
+
+    tstate = Training.TrainState(model, ps, st, Adam(0.0005))
+
+    @printf &quot;[%s] Training Model: %s with Solver: %s\n&quot; string(now()) model_type nameof(typeof(solver))
+
+    @printf &quot;[%s] Pretrain with unrolling to a depth of 5\n&quot; string(now())
+    @set! tstate.states = Lux.update_state(tstate.states, :fixed_depth, Val(5))
+
+    for _ in 1:2, (i, (x, y)) in enumerate(train_dataloader)
+
+        _, loss,
+        _, tstate = Training.single_train_step!(AutoZygote(), loss_function, (x, y), tstate)
+        if i % 10 == 1
+            @printf &quot;[%s] Pretraining Batch: [%4d/%4d] Loss: %.5f\n&quot; string(now()) i length(train_dataloader) loss
+        end
+    end
+
+    acc = accuracy(model, tstate.parameters, tstate.states, test_dataloader) * 100
+    @printf &quot;[%s] Pretraining complete. Accuracy: %.5f%%\n&quot; string(now()) acc
+
+    @set! tstate.states = Lux.update_state(tstate.states, :fixed_depth, Val(0))
+
+    for epoch in 1:3
+        for (i, (x, y)) in enumerate(train_dataloader)
+            _, loss,
+            _,
+            tstate = Training.single_train_step!(AutoZygote(), loss_function, (x, y), tstate)
+            if i % 10 == 1
+                @printf &quot;[%s] Epoch: [%d/%d] Batch: [%4d/%4d] Loss: %.5f\n&quot; string(now()) epoch 3 i length(train_dataloader) loss
+            end
+        end
+
+        acc = accuracy(model, tstate.parameters, tstate.states, test_dataloader) * 100
+        @printf &quot;[%s] Epoch: [%d/%d] Accuracy: %.5f%%\n&quot; string(now()) epoch 3 acc
+    end
+
+    @printf &quot;[%s] Training complete.\n&quot; string(now())
+
+    return model, ps, tstate.states
+end</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">train_model (generic function with 1 method)</code></pre><p>Now we can train our model. We can&#39;t use <code>:regdeq</code> here currently, but we will support this in the future.</p><pre><code class="language-julia hljs">train_model(NewtonRaphson(; linsolve=KrylovJL_GMRES()), :skipdeq)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi"><span class="sgr33"><span class="sgr1">┌ Warning: </span></span>`replicate` doesn&#39;t work for `TaskLocalRNG`. Returning the same `TaskLocalRNG`.
+<span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ LuxCore ~/.julia/packages/LuxCore/ev567/src/LuxCore.jl:18</span>
+[2026-12-08T03:32:37.034] warming up forward pass
+[2026-12-08T03:34:15.016] warming up backward pass
+[2026-12-08T03:34:57.776] warmup complete
+[2026-12-08T03:34:59.350] Training Model: skipdeq with Solver: GeneralizedFirstOrderAlgorithm
+[2026-12-08T03:34:59.350] Pretrain with unrolling to a depth of 5
+[2026-12-08T03:35:05.297] Pretraining Batch: [   1/  63] Loss: 2.29342
+[2026-12-08T03:35:06.060] Pretraining Batch: [  11/  63] Loss: 2.29949
+[2026-12-08T03:35:06.501] Pretraining Batch: [  21/  63] Loss: 2.20563
+[2026-12-08T03:35:07.004] Pretraining Batch: [  31/  63] Loss: 1.83223
+[2026-12-08T03:35:07.456] Pretraining Batch: [  41/  63] Loss: 1.57072
+[2026-12-08T03:35:07.904] Pretraining Batch: [  51/  63] Loss: 1.51305
+[2026-12-08T03:35:08.350] Pretraining Batch: [  61/  63] Loss: 1.76259
+[2026-12-08T03:35:08.477] Pretraining Batch: [   1/  63] Loss: 1.37773
+[2026-12-08T03:35:08.919] Pretraining Batch: [  11/  63] Loss: 1.19701
+[2026-12-08T03:35:09.364] Pretraining Batch: [  21/  63] Loss: 1.36516
+[2026-12-08T03:35:09.808] Pretraining Batch: [  31/  63] Loss: 1.13932
+[2026-12-08T03:35:10.250] Pretraining Batch: [  41/  63] Loss: 1.16600
+[2026-12-08T03:35:10.686] Pretraining Batch: [  51/  63] Loss: 1.10889
+[2026-12-08T03:35:11.131] Pretraining Batch: [  61/  63] Loss: 0.87922
+[2026-12-08T03:35:11.720] Pretraining complete. Accuracy: 59.80000%
+[2026-12-08T03:35:13.334] Epoch: [1/3] Batch: [   1/  63] Loss: 1.16012
+[2026-12-08T03:35:19.185] Epoch: [1/3] Batch: [  11/  63] Loss: 0.82067
+[2026-12-08T03:35:24.592] Epoch: [1/3] Batch: [  21/  63] Loss: 0.88538
+[2026-12-08T03:35:29.836] Epoch: [1/3] Batch: [  31/  63] Loss: 1.16107
+[2026-12-08T03:35:34.977] Epoch: [1/3] Batch: [  41/  63] Loss: 0.86185
+[2026-12-08T03:35:39.527] Epoch: [1/3] Batch: [  51/  63] Loss: 0.82215
+[2026-12-08T03:35:44.488] Epoch: [1/3] Batch: [  61/  63] Loss: 0.89817
+[2026-12-08T03:35:52.641] Epoch: [1/3] Accuracy: 68.20000%
+[2026-12-08T03:35:53.129] Epoch: [2/3] Batch: [   1/  63] Loss: 0.65762
+[2026-12-08T03:35:58.022] Epoch: [2/3] Batch: [  11/  63] Loss: 0.48697
+[2026-12-08T03:36:02.877] Epoch: [2/3] Batch: [  21/  63] Loss: 0.88809
+[2026-12-08T03:36:07.830] Epoch: [2/3] Batch: [  31/  63] Loss: 0.46108
+[2026-12-08T03:36:12.664] Epoch: [2/3] Batch: [  41/  63] Loss: 0.74706
+[2026-12-08T03:36:17.415] Epoch: [2/3] Batch: [  51/  63] Loss: 0.49077
+[2026-12-08T03:36:21.912] Epoch: [2/3] Batch: [  61/  63] Loss: 0.56993
+[2026-12-08T03:36:28.362] Epoch: [2/3] Accuracy: 74.20000%
+[2026-12-08T03:36:28.734] Epoch: [3/3] Batch: [   1/  63] Loss: 0.25254
+[2026-12-08T03:36:33.014] Epoch: [3/3] Batch: [  11/  63] Loss: 0.47893
+[2026-12-08T03:36:37.783] Epoch: [3/3] Batch: [  21/  63] Loss: 0.52502
+[2026-12-08T03:36:42.646] Epoch: [3/3] Batch: [  31/  63] Loss: 0.51482
+[2026-12-08T03:36:47.519] Epoch: [3/3] Batch: [  41/  63] Loss: 0.25845
+[2026-12-08T03:36:52.514] Epoch: [3/3] Batch: [  51/  63] Loss: 0.73167
+[2026-12-08T03:36:57.416] Epoch: [3/3] Batch: [  61/  63] Loss: 0.40827
+[2026-12-08T03:37:05.027] Epoch: [3/3] Accuracy: 79.40000%
+[2026-12-08T03:37:05.027] Training complete.</code></pre><pre><code class="language-julia hljs">train_model(NewtonRaphson(; linsolve=KrylovJL_GMRES()), :deq)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi"><span class="sgr33"><span class="sgr1">┌ Warning: </span></span>`replicate` doesn&#39;t work for `TaskLocalRNG`. Returning the same `TaskLocalRNG`.
+<span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ LuxCore ~/.julia/packages/LuxCore/ev567/src/LuxCore.jl:18</span>
+[2026-12-08T03:37:05.139] warming up forward pass
+[2026-12-08T03:37:05.298] warming up backward pass
+[2026-12-08T03:37:09.036] warmup complete
+[2026-12-08T03:37:10.360] Training Model: deq with Solver: GeneralizedFirstOrderAlgorithm
+[2026-12-08T03:37:10.360] Pretrain with unrolling to a depth of 5
+[2026-12-08T03:37:13.166] Pretraining Batch: [   1/  63] Loss: 2.30415
+[2026-12-08T03:37:13.553] Pretraining Batch: [  11/  63] Loss: 2.30560
+[2026-12-08T03:37:14.033] Pretraining Batch: [  21/  63] Loss: 2.18392
+[2026-12-08T03:37:14.467] Pretraining Batch: [  31/  63] Loss: 1.71535
+[2026-12-08T03:37:14.860] Pretraining Batch: [  41/  63] Loss: 1.73859
+[2026-12-08T03:37:15.257] Pretraining Batch: [  51/  63] Loss: 1.24193
+[2026-12-08T03:37:15.651] Pretraining Batch: [  61/  63] Loss: 1.35060
+[2026-12-08T03:37:15.764] Pretraining Batch: [   1/  63] Loss: 1.24651
+[2026-12-08T03:37:16.157] Pretraining Batch: [  11/  63] Loss: 0.85296
+[2026-12-08T03:37:16.550] Pretraining Batch: [  21/  63] Loss: 1.18707
+[2026-12-08T03:37:16.937] Pretraining Batch: [  31/  63] Loss: 0.99215
+[2026-12-08T03:37:17.329] Pretraining Batch: [  41/  63] Loss: 0.82405
+[2026-12-08T03:37:17.723] Pretraining Batch: [  51/  63] Loss: 0.47237
+[2026-12-08T03:37:18.116] Pretraining Batch: [  61/  63] Loss: 0.63941
+[2026-12-08T03:37:18.379] Pretraining complete. Accuracy: 75.80000%
+[2026-12-08T03:37:19.422] Epoch: [1/3] Batch: [   1/  63] Loss: 0.87367
+[2026-12-08T03:37:24.657] Epoch: [1/3] Batch: [  11/  63] Loss: 0.44477
+[2026-12-08T03:37:29.742] Epoch: [1/3] Batch: [  21/  63] Loss: 0.57074
+[2026-12-08T03:37:35.049] Epoch: [1/3] Batch: [  31/  63] Loss: 0.65760
+[2026-12-08T03:37:40.482] Epoch: [1/3] Batch: [  41/  63] Loss: 0.39601
+[2026-12-08T03:37:46.028] Epoch: [1/3] Batch: [  51/  63] Loss: 0.39222
+[2026-12-08T03:37:51.601] Epoch: [1/3] Batch: [  61/  63] Loss: 0.55287
+[2026-12-08T03:38:00.551] Epoch: [1/3] Accuracy: 78.20000%
+[2026-12-08T03:38:01.105] Epoch: [2/3] Batch: [   1/  63] Loss: 0.58863
+[2026-12-08T03:38:06.734] Epoch: [2/3] Batch: [  11/  63] Loss: 0.41649
+[2026-12-08T03:38:13.349] Epoch: [2/3] Batch: [  21/  63] Loss: 0.48258
+[2026-12-08T03:38:18.881] Epoch: [2/3] Batch: [  31/  63] Loss: 0.25422
+[2026-12-08T03:38:24.872] Epoch: [2/3] Batch: [  41/  63] Loss: 0.86062
+[2026-12-08T03:38:30.670] Epoch: [2/3] Batch: [  51/  63] Loss: 0.79915
+[2026-12-08T03:38:35.664] Epoch: [2/3] Batch: [  61/  63] Loss: 0.51892
+[2026-12-08T03:38:44.198] Epoch: [2/3] Accuracy: 83.00000%
+[2026-12-08T03:38:44.758] Epoch: [3/3] Batch: [   1/  63] Loss: 0.78768
+[2026-12-08T03:38:49.601] Epoch: [3/3] Batch: [  11/  63] Loss: 0.30599
+[2026-12-08T03:38:54.494] Epoch: [3/3] Batch: [  21/  63] Loss: 0.53560
+[2026-12-08T03:38:59.987] Epoch: [3/3] Batch: [  31/  63] Loss: 0.28552
+[2026-12-08T03:39:05.235] Epoch: [3/3] Batch: [  41/  63] Loss: 0.41799
+[2026-12-08T03:39:10.938] Epoch: [3/3] Batch: [  51/  63] Loss: 0.24133
+[2026-12-08T03:39:16.707] Epoch: [3/3] Batch: [  61/  63] Loss: 0.60202
+[2026-12-08T03:39:25.988] Epoch: [3/3] Accuracy: 81.60000%
+[2026-12-08T03:39:25.988] Training complete.</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../basic_mnist_deq/">« Training a Simple MNIST Classifier using Deep Equilibrium Models</a><a class="docs-footer-nextpage" href="../../api/">API References »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 8 December 2026 03:40">Tuesday 8 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
