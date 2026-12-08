@@ -29,8 +29,8 @@ using SciMLBase: SciMLBase, AbstractNonlinearAlgorithm, AbstractODEAlgorithm,
 import SciMLSensitivity
 using Static: StaticSymbol, StaticInt, known, static
 
-using Lux: Lux, LuxOps, BranchLayer, Chain, NoOpLayer, Parallel, RepeatedLayer,
-    StatefulLuxLayer, WrappedFunction
+using Lux: Lux, LuxOps, BranchLayer, Chain, NoOpLayer, Parallel, StatefulLuxLayer,
+    WrappedFunction
 using LuxCore: LuxCore, AbstractLuxLayer, AbstractLuxContainerLayer, AbstractLuxWrapperLayer
 using NNlib: ⊠
 using SteadyStateDiffEq: DynamicSS, SSRootfind
