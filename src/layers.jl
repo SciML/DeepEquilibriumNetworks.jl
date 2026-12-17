@@ -143,9 +143,11 @@ end
 ## Pretraining
 function (deq::DEQ)(x, ps, st::NamedTuple, ::Val{true})
     z, st = get_initial_condition(deq, x, ps, st)
-    repeated_model = RepeatedLayer(deq.model; repeats = st.fixed_depth)
 
-    z_star, st_ = repeated_model((z, x), ps.model, st.model)
+    z_star, st_ = z, st.model
+    for _ in 1:_unwrap_val(st.fixed_depth)
+        z_star, st_ = LuxCore.apply(deq.model, (z_star, x), ps.model, st_)
+    end
     model = StatefulLuxLayer{true}(deq.model, ps.model, st_)
     resid = CRC.ignore_derivatives(z_star .- model((z_star, x)))
 

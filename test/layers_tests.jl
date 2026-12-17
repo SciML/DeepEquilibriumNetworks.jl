@@ -186,3 +186,60 @@ end
         end
     end
 end
+
+@testset "Fixed Depth Unrolling" begin
+    rng = StableRNG(0)
+    depth = 3
+
+    dense(dims) = Dense(dims, tanh)
+
+    single_scale = DeepEquilibriumNetwork(
+        Parallel(+, dense(2 => 2), dense(2 => 2)), VCAB3()
+    )
+    multi_scale = MultiScaleDeepEquilibriumNetwork(
+        (
+            Parallel(+, dense(4 => 4), dense(4 => 4)),
+            dense(3 => 3), dense(2 => 2), dense(1 => 1),
+        ),
+        [
+            NoOpLayer() dense(4 => 3) dense(4 => 2) dense(4 => 1)
+            dense(3 => 4) NoOpLayer() dense(3 => 2) dense(3 => 1)
+            dense(2 => 4) dense(2 => 3) NoOpLayer() dense(2 => 1)
+            dense(1 => 4) dense(1 => 3) dense(1 => 2) NoOpLayer()
+        ],
+        nothing, VCAB3(), ((4,), (3,), (2,), (1,))
+    )
+
+    @testset "$mode" for (mode, aType, dev, ongpu) in MODES
+        @testset "$name" for (name, deq, x_dim, z_dim) in (
+                ("single scale", single_scale, 2, 2), ("multi scale", multi_scale, 4, 10),
+            )
+            ps, st = Lux.setup(rng, deq) |> dev
+            st = Lux.update_state(st, :fixed_depth, Val(depth))
+            x = randn(rng, Float32, x_dim, 3) |> dev
+            z0 = zeros(Float32, z_dim, 3) |> dev
+
+            function unrolled(x, ps)
+                z = z0
+                for _ in 1:depth
+                    z = first(deq.model((z, x), ps.model, st.model))
+                end
+                return z
+            end
+            function unrolled_deq(x, ps)
+                y = first(deq(x, ps, st))
+                return y isa Tuple ? DEQs.flatten_vcat(y) : y
+            end
+
+            @test unrolled_deq(x, ps) ≈ unrolled(x, ps)
+
+            gs_x, gs_ps = Zygote.gradient((x, ps) -> sum(abs2, unrolled_deq(x, ps)), x, ps)
+            ∂x, ∂ps = Zygote.gradient((x, ps) -> sum(abs2, unrolled(x, ps)), x, ps)
+
+            @test gs_x ≈ ∂x
+            # `NoOpLayer`s have no parameters, so both gradients are `nothing` there
+            same(a, b) = a === nothing || b === nothing ? a === b : a ≈ b
+            @test all(map(same, fleaves(gs_ps.model), fleaves(∂ps.model)))
+        end
+    end
+end
