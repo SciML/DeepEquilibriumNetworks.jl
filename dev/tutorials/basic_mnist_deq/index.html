@@ -134,69 +134,40 @@ function train_model(solver, model_type; nimages=2500)
     return model, ps, tstate.states
 end</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">train_model (generic function with 1 method)</code></pre><p>Now we can train our model. First we will train a Discrete DEQ, which effectively means pass in a root finding algorithm. Typically most packages lack good nonlinear solvers, and end up using solvers like <code>Broyden</code>, but we can simply slap in any of the fancy solvers from NonlinearSolve.jl. Here we will use Newton-Krylov Method:</p><pre><code class="language-julia hljs">train_model(NewtonRaphson(; linsolve=KrylovJL_GMRES()), :regdeq; nimages=250);</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi"><span class="sgr33"><span class="sgr1">┌ Warning: </span></span>`replicate` doesn&#39;t work for `TaskLocalRNG`. Returning the same `TaskLocalRNG`.
 <span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ LuxCore ~/.julia/packages/LuxCore/ev567/src/LuxCore.jl:18</span>
-[2026-12-17T10:50:34.472] warming up forward pass
-[2026-12-17T10:51:39.950] warming up backward pass
-[2026-12-17T10:52:09.976] warmup complete
-[2026-12-17T10:53:19.496] Training Model: regdeq with Solver: GeneralizedFirstOrderAlgorithm
-[2026-12-17T10:53:19.564] Pretrain with unrolling to a depth of 5
-[2026-12-17T10:53:41.691] Pretraining Batch: [   1/   7] Loss: 2.37124
-[2026-12-17T10:55:28.072] Pretraining Batch: [   1/   7] Loss: 2.29377
-[2026-12-17T10:57:07.316] Pretraining complete. Accuracy: 8.00000%
-[2026-12-17T10:57:26.034] Epoch: [1/3] Batch: [   1/   7] Loss: 2.21677
-[2026-12-17T10:59:12.546] Epoch: [1/3] Accuracy: 16.00000%
-[2026-12-17T10:59:30.571] Epoch: [2/3] Batch: [   1/   7] Loss: 2.25530
-[2026-12-17T11:01:20.720] Epoch: [2/3] Accuracy: 22.00000%
-[2026-12-17T11:01:39.599] Epoch: [3/3] Batch: [   1/   7] Loss: 2.20117
-[2026-12-17T11:03:37.577] Epoch: [3/3] Accuracy: 30.00000%
-[2026-12-17T11:03:37.577] Training complete.</code></pre><p>We can also train a continuous DEQ by passing in an ODE solver. Here we will use <code>VCAB3()</code> which tend to be quite fast for continuous Neural Network problems. Its <code>Interrupted. Larger maxiters is needed</code> warnings are a known behavior in this example, tracked in <a href="https://github.com/SciML/DeepEquilibriumNetworks.jl/issues/259">issue #259</a>.</p><pre><code class="language-julia hljs">train_model(VCAB3(), :deq; nimages=250);</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi"><span class="sgr33"><span class="sgr1">┌ Warning: </span></span>`replicate` doesn&#39;t work for `TaskLocalRNG`. Returning the same `TaskLocalRNG`.
+[2026-12-18T23:01:52.728] warming up forward pass
+[2026-12-18T23:03:46.438] warming up backward pass
+[2026-12-18T23:04:46.480] warmup complete
+[2026-12-18T23:04:53.747] Training Model: regdeq with Solver: GeneralizedFirstOrderAlgorithm
+[2026-12-18T23:04:53.870] Pretrain with unrolling to a depth of 5
+[2026-12-18T23:05:15.722] Pretraining Batch: [   1/   7] Loss: 2.37124
+[2026-12-18T23:06:21.760] Pretraining Batch: [   1/   7] Loss: 2.29376
+[2026-12-18T23:07:24.297] Pretraining complete. Accuracy: 8.00000%
+[2026-12-18T23:07:35.866] Epoch: [1/3] Batch: [   1/   7] Loss: 2.21639
+[2026-12-18T23:08:41.435] Epoch: [1/3] Accuracy: 16.00000%
+[2026-12-18T23:08:52.900] Epoch: [2/3] Batch: [   1/   7] Loss: 2.25545
+[2026-12-18T23:09:56.541] Epoch: [2/3] Accuracy: 22.00000%
+[2026-12-18T23:10:08.563] Epoch: [3/3] Batch: [   1/   7] Loss: 2.20161
+[2026-12-18T23:11:19.458] Epoch: [3/3] Accuracy: 28.00000%
+[2026-12-18T23:11:19.458] Training complete.</code></pre><p>We can also train a continuous DEQ by passing in an ODE solver. Here we will use <code>VCAB3()</code> which tend to be quite fast for continuous Neural Network problems. Its <code>Interrupted. Larger maxiters is needed</code> warnings are a known behavior in this example, tracked in <a href="https://github.com/SciML/DeepEquilibriumNetworks.jl/issues/259">issue #259</a>.</p><pre><code class="language-julia hljs">train_model(VCAB3(), :deq; nimages=250);</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi"><span class="sgr33"><span class="sgr1">┌ Warning: </span></span>`replicate` doesn&#39;t work for `TaskLocalRNG`. Returning the same `TaskLocalRNG`.
 <span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ LuxCore ~/.julia/packages/LuxCore/ev567/src/LuxCore.jl:18</span>
-[2026-12-17T11:03:37.761] warming up forward pass
+[2026-12-18T23:11:19.809] warming up forward pass
 <span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
 <span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
 <span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
-[2026-12-17T11:03:42.065] warming up backward pass
+[2026-12-18T23:11:26.737] warming up backward pass
 <span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
 <span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
 <span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
-[2026-12-17T11:03:47.700] warmup complete
-[2026-12-17T11:03:49.401] Training Model: deq with Solver: VCAB3
-[2026-12-17T11:03:49.401] Pretrain with unrolling to a depth of 5
-[2026-12-17T11:04:05.034] Pretraining Batch: [   1/   7] Loss: 2.52043
-[2026-12-17T11:05:35.648] Pretraining Batch: [   1/   7] Loss: 2.22147
-[2026-12-17T11:07:01.651] Pretraining complete. Accuracy: 16.00000%
+[2026-12-18T23:11:35.332] warmup complete
+[2026-12-18T23:11:36.490] Training Model: deq with Solver: VCAB3
+[2026-12-18T23:11:36.490] Pretrain with unrolling to a depth of 5
+[2026-12-18T23:11:47.307] Pretraining Batch: [   1/   7] Loss: 2.52043
+[2026-12-18T23:12:41.467] Pretraining Batch: [   1/   7] Loss: 2.22147
+[2026-12-18T23:13:32.479] Pretraining complete. Accuracy: 16.00000%
 <span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
 <span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
 <span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
-[2026-12-17T11:07:26.891] Epoch: [1/3] Batch: [   1/   7] Loss: 2.29539
-<span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
-<span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
-<span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
-<span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
-<span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
-<span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
-<span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
-<span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
-<span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
-<span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
-<span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
-<span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
-<span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
-<span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
-<span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
-<span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
-<span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
-<span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
-<span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
-<span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
-<span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
-<span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
-<span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
-<span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
-[2026-12-17T11:10:07.064] Epoch: [1/3] Accuracy: 18.00000%
-<span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
-<span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
-<span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
-[2026-12-17T11:10:31.968] Epoch: [2/3] Batch: [   1/   7] Loss: 2.30980
+[2026-12-18T23:13:48.926] Epoch: [1/3] Batch: [   1/   7] Loss: 2.29520
 <span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
 <span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
 <span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
@@ -221,17 +192,11 @@ end</code></pre><pre class="documenter-example-output"><code class="nohighlight 
 <span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
 <span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
 <span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
-[2026-12-17T11:13:21.708] Epoch: [2/3] Accuracy: 18.00000%
+[2026-12-18T23:15:24.111] Epoch: [1/3] Accuracy: 18.00000%
 <span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
 <span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
 <span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
-[2026-12-17T11:13:48.905] Epoch: [3/3] Batch: [   1/   7] Loss: 2.20044
-<span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
-<span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
-<span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
-<span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
-<span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
-<span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
+[2026-12-18T23:15:40.092] Epoch: [2/3] Batch: [   1/   7] Loss: 2.31064
 <span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
 <span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
 <span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
@@ -250,5 +215,40 @@ end</code></pre><pre class="documenter-example-output"><code class="nohighlight 
 <span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
 <span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
 <span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
-[2026-12-17T11:16:40.233] Epoch: [3/3] Accuracy: 20.00000%
-[2026-12-17T11:16:40.233] Training complete.</code></pre><p>This code is setup to allow playing around with different DEQ models. Try modifying the <code>model_type</code> argument to <code>train_model</code> to <code>:skipdeq</code> or <code>:deq</code> to see how the model behaves. You can also try different solvers from NonlinearSolve.jl and OrdinaryDiffEq.jl! Even 3rd party solvers from Sundials.jl will work, just remember to use CPU for those.</p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../../">« Home</a><a class="docs-footer-nextpage" href="../reduced_dim_deq/">Modelling Equilibrium Models with Reduced State Size »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Thursday 17 December 2026 11:26">Thursday 17 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+<span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
+<span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
+<span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
+<span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
+<span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
+<span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
+[2026-12-18T23:17:20.426] Epoch: [2/3] Accuracy: 18.00000%
+<span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
+<span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
+<span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
+[2026-12-18T23:17:37.664] Epoch: [3/3] Batch: [   1/   7] Loss: 2.19988
+<span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
+<span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
+<span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
+<span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
+<span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
+<span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
+<span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
+<span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
+<span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
+<span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
+<span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
+<span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
+<span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
+<span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
+<span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
+<span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
+<span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
+<span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
+<span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
+<span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
+<span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
+<span class="sgr33"><span class="sgr1">┌ Warning: </span></span>Verbosity toggle: max_iters
+<span class="sgr33"><span class="sgr1">│ </span></span> Interrupted. Larger maxiters is needed. If you are using an integrator for non-stiff ODEs or an automatic switching algorithm (the default), you may want to consider using a method for stiff equations. See the solver pages for more details (e.g. https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/#Stiff-Problems).
+<span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ DiffEqBase ~/.julia/packages/DiffEqBase/5nkk6/src/check_error.jl:44</span>
+[2026-12-18T23:19:19.132] Epoch: [3/3] Accuracy: 20.00000%
+[2026-12-18T23:19:19.132] Training complete.</code></pre><p>This code is setup to allow playing around with different DEQ models. Try modifying the <code>model_type</code> argument to <code>train_model</code> to <code>:skipdeq</code> or <code>:deq</code> to see how the model behaves. You can also try different solvers from NonlinearSolve.jl and OrdinaryDiffEq.jl! Even 3rd party solvers from Sundials.jl will work, just remember to use CPU for those.</p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../../">« Home</a><a class="docs-footer-nextpage" href="../reduced_dim_deq/">Modelling Equilibrium Models with Reduced State Size »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 18 December 2026 23:26">Friday 18 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
