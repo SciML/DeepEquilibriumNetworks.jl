@@ -140,94 +140,94 @@ function train_model(solver, model_type)
     return model, ps, tstate.states
 end</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">train_model (generic function with 1 method)</code></pre><p>Now we can train our model. We can&#39;t use <code>:regdeq</code> here currently, but we will support this in the future.</p><pre><code class="language-julia hljs">train_model(NewtonRaphson(; linsolve=KrylovJL_GMRES()), :skipdeq)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi"><span class="sgr33"><span class="sgr1">┌ Warning: </span></span>`replicate` doesn&#39;t work for `TaskLocalRNG`. Returning the same `TaskLocalRNG`.
 <span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ LuxCore ~/.julia/packages/LuxCore/ev567/src/LuxCore.jl:18</span>
-[2026-12-22T07:23:13.640] warming up forward pass
-[2026-12-22T07:24:54.003] warming up backward pass
-[2026-12-22T07:25:35.935] warmup complete
-[2026-12-22T07:25:37.433] Training Model: skipdeq with Solver: GeneralizedFirstOrderAlgorithm
-[2026-12-22T07:25:37.433] Pretrain with unrolling to a depth of 5
-[2026-12-22T07:25:42.838] Pretraining Batch: [   1/  63] Loss: 2.29342
-[2026-12-22T07:25:43.421] Pretraining Batch: [  11/  63] Loss: 2.29949
-[2026-12-22T07:25:44.033] Pretraining Batch: [  21/  63] Loss: 2.20563
-[2026-12-22T07:25:44.548] Pretraining Batch: [  31/  63] Loss: 1.83223
-[2026-12-22T07:25:45.012] Pretraining Batch: [  41/  63] Loss: 1.57072
-[2026-12-22T07:25:45.467] Pretraining Batch: [  51/  63] Loss: 1.51305
-[2026-12-22T07:25:45.929] Pretraining Batch: [  61/  63] Loss: 1.76259
-[2026-12-22T07:25:46.061] Pretraining Batch: [   1/  63] Loss: 1.37773
-[2026-12-22T07:25:46.517] Pretraining Batch: [  11/  63] Loss: 1.19701
-[2026-12-22T07:25:46.970] Pretraining Batch: [  21/  63] Loss: 1.36516
-[2026-12-22T07:25:47.423] Pretraining Batch: [  31/  63] Loss: 1.13932
-[2026-12-22T07:25:47.879] Pretraining Batch: [  41/  63] Loss: 1.16600
-[2026-12-22T07:25:48.328] Pretraining Batch: [  51/  63] Loss: 1.10889
-[2026-12-22T07:25:48.783] Pretraining Batch: [  61/  63] Loss: 0.87922
-[2026-12-22T07:25:49.363] Pretraining complete. Accuracy: 59.80000%
-[2026-12-22T07:25:50.920] Epoch: [1/3] Batch: [   1/  63] Loss: 1.16012
-[2026-12-22T07:25:57.198] Epoch: [1/3] Batch: [  11/  63] Loss: 0.82067
-[2026-12-22T07:26:02.892] Epoch: [1/3] Batch: [  21/  63] Loss: 0.88538
-[2026-12-22T07:26:08.364] Epoch: [1/3] Batch: [  31/  63] Loss: 1.16107
-[2026-12-22T07:26:13.806] Epoch: [1/3] Batch: [  41/  63] Loss: 0.86185
-[2026-12-22T07:26:18.584] Epoch: [1/3] Batch: [  51/  63] Loss: 0.82215
-[2026-12-22T07:26:23.824] Epoch: [1/3] Batch: [  61/  63] Loss: 0.89817
-[2026-12-22T07:26:32.448] Epoch: [1/3] Accuracy: 68.20000%
-[2026-12-22T07:26:32.967] Epoch: [2/3] Batch: [   1/  63] Loss: 0.65762
-[2026-12-22T07:26:38.179] Epoch: [2/3] Batch: [  11/  63] Loss: 0.48697
-[2026-12-22T07:26:43.244] Epoch: [2/3] Batch: [  21/  63] Loss: 0.88809
-[2026-12-22T07:26:48.469] Epoch: [2/3] Batch: [  31/  63] Loss: 0.46108
-[2026-12-22T07:26:53.568] Epoch: [2/3] Batch: [  41/  63] Loss: 0.74706
-[2026-12-22T07:26:58.461] Epoch: [2/3] Batch: [  51/  63] Loss: 0.49077
-[2026-12-22T07:27:03.097] Epoch: [2/3] Batch: [  61/  63] Loss: 0.56993
-[2026-12-22T07:27:09.982] Epoch: [2/3] Accuracy: 74.20000%
-[2026-12-22T07:27:10.381] Epoch: [3/3] Batch: [   1/  63] Loss: 0.25254
-[2026-12-22T07:27:14.926] Epoch: [3/3] Batch: [  11/  63] Loss: 0.47893
-[2026-12-22T07:27:19.991] Epoch: [3/3] Batch: [  21/  63] Loss: 0.52502
-[2026-12-22T07:27:25.198] Epoch: [3/3] Batch: [  31/  63] Loss: 0.51482
-[2026-12-22T07:27:30.446] Epoch: [3/3] Batch: [  41/  63] Loss: 0.25845
-[2026-12-22T07:27:35.763] Epoch: [3/3] Batch: [  51/  63] Loss: 0.73167
-[2026-12-22T07:27:41.027] Epoch: [3/3] Batch: [  61/  63] Loss: 0.40827
-[2026-12-22T07:27:49.158] Epoch: [3/3] Accuracy: 79.40000%
-[2026-12-22T07:27:49.158] Training complete.</code></pre><pre><code class="language-julia hljs">train_model(NewtonRaphson(; linsolve=KrylovJL_GMRES()), :deq)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi"><span class="sgr33"><span class="sgr1">┌ Warning: </span></span>`replicate` doesn&#39;t work for `TaskLocalRNG`. Returning the same `TaskLocalRNG`.
+[2026-12-22T14:24:00.607] warming up forward pass
+[2026-12-22T14:25:38.583] warming up backward pass
+[2026-12-22T14:26:15.787] warmup complete
+[2026-12-22T14:26:17.125] Training Model: skipdeq with Solver: GeneralizedFirstOrderAlgorithm
+[2026-12-22T14:26:17.125] Pretrain with unrolling to a depth of 5
+[2026-12-22T14:26:22.180] Pretraining Batch: [   1/  63] Loss: 2.29342
+[2026-12-22T14:26:22.922] Pretraining Batch: [  11/  63] Loss: 2.29949
+[2026-12-22T14:26:23.437] Pretraining Batch: [  21/  63] Loss: 2.20563
+[2026-12-22T14:26:23.913] Pretraining Batch: [  31/  63] Loss: 1.83223
+[2026-12-22T14:26:24.379] Pretraining Batch: [  41/  63] Loss: 1.57072
+[2026-12-22T14:26:24.852] Pretraining Batch: [  51/  63] Loss: 1.51305
+[2026-12-22T14:26:25.323] Pretraining Batch: [  61/  63] Loss: 1.76259
+[2026-12-22T14:26:25.460] Pretraining Batch: [   1/  63] Loss: 1.37773
+[2026-12-22T14:26:25.934] Pretraining Batch: [  11/  63] Loss: 1.19701
+[2026-12-22T14:26:26.408] Pretraining Batch: [  21/  63] Loss: 1.36516
+[2026-12-22T14:26:26.875] Pretraining Batch: [  31/  63] Loss: 1.13932
+[2026-12-22T14:26:27.340] Pretraining Batch: [  41/  63] Loss: 1.16600
+[2026-12-22T14:26:27.845] Pretraining Batch: [  51/  63] Loss: 1.10889
+[2026-12-22T14:26:28.321] Pretraining Batch: [  61/  63] Loss: 0.87922
+[2026-12-22T14:26:28.826] Pretraining complete. Accuracy: 59.80000%
+[2026-12-22T14:26:30.346] Epoch: [1/3] Batch: [   1/  63] Loss: 1.16012
+[2026-12-22T14:26:36.282] Epoch: [1/3] Batch: [  11/  63] Loss: 0.82067
+[2026-12-22T14:26:41.759] Epoch: [1/3] Batch: [  21/  63] Loss: 0.88538
+[2026-12-22T14:26:47.074] Epoch: [1/3] Batch: [  31/  63] Loss: 1.16107
+[2026-12-22T14:26:52.327] Epoch: [1/3] Batch: [  41/  63] Loss: 0.86185
+[2026-12-22T14:26:56.946] Epoch: [1/3] Batch: [  51/  63] Loss: 0.82215
+[2026-12-22T14:27:01.997] Epoch: [1/3] Batch: [  61/  63] Loss: 0.89817
+[2026-12-22T14:27:10.297] Epoch: [1/3] Accuracy: 68.20000%
+[2026-12-22T14:27:10.792] Epoch: [2/3] Batch: [   1/  63] Loss: 0.65762
+[2026-12-22T14:27:15.783] Epoch: [2/3] Batch: [  11/  63] Loss: 0.48697
+[2026-12-22T14:27:20.638] Epoch: [2/3] Batch: [  21/  63] Loss: 0.88809
+[2026-12-22T14:27:25.755] Epoch: [2/3] Batch: [  31/  63] Loss: 0.46108
+[2026-12-22T14:27:30.652] Epoch: [2/3] Batch: [  41/  63] Loss: 0.74706
+[2026-12-22T14:27:35.360] Epoch: [2/3] Batch: [  51/  63] Loss: 0.49077
+[2026-12-22T14:27:40.081] Epoch: [2/3] Batch: [  61/  63] Loss: 0.56993
+[2026-12-22T14:27:46.873] Epoch: [2/3] Accuracy: 74.20000%
+[2026-12-22T14:27:47.257] Epoch: [3/3] Batch: [   1/  63] Loss: 0.25254
+[2026-12-22T14:27:51.583] Epoch: [3/3] Batch: [  11/  63] Loss: 0.47893
+[2026-12-22T14:27:56.449] Epoch: [3/3] Batch: [  21/  63] Loss: 0.52502
+[2026-12-22T14:28:01.513] Epoch: [3/3] Batch: [  31/  63] Loss: 0.51482
+[2026-12-22T14:28:06.556] Epoch: [3/3] Batch: [  41/  63] Loss: 0.25845
+[2026-12-22T14:28:11.622] Epoch: [3/3] Batch: [  51/  63] Loss: 0.73167
+[2026-12-22T14:28:16.651] Epoch: [3/3] Batch: [  61/  63] Loss: 0.40827
+[2026-12-22T14:28:24.540] Epoch: [3/3] Accuracy: 79.40000%
+[2026-12-22T14:28:24.540] Training complete.</code></pre><pre><code class="language-julia hljs">train_model(NewtonRaphson(; linsolve=KrylovJL_GMRES()), :deq)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi"><span class="sgr33"><span class="sgr1">┌ Warning: </span></span>`replicate` doesn&#39;t work for `TaskLocalRNG`. Returning the same `TaskLocalRNG`.
 <span class="sgr33"><span class="sgr1">└ </span></span><span class="sgr90">@ LuxCore ~/.julia/packages/LuxCore/ev567/src/LuxCore.jl:18</span>
-[2026-12-22T07:27:49.235] warming up forward pass
-[2026-12-22T07:27:49.379] warming up backward pass
-[2026-12-22T07:27:52.933] warmup complete
-[2026-12-22T07:27:54.106] Training Model: deq with Solver: GeneralizedFirstOrderAlgorithm
-[2026-12-22T07:27:54.106] Pretrain with unrolling to a depth of 5
-[2026-12-22T07:27:56.645] Pretraining Batch: [   1/  63] Loss: 2.30415
-[2026-12-22T07:27:57.149] Pretraining Batch: [  11/  63] Loss: 2.30560
-[2026-12-22T07:27:57.562] Pretraining Batch: [  21/  63] Loss: 2.18392
-[2026-12-22T07:27:58.013] Pretraining Batch: [  31/  63] Loss: 1.71535
-[2026-12-22T07:27:58.432] Pretraining Batch: [  41/  63] Loss: 1.73859
-[2026-12-22T07:27:58.845] Pretraining Batch: [  51/  63] Loss: 1.24193
-[2026-12-22T07:27:59.262] Pretraining Batch: [  61/  63] Loss: 1.35060
-[2026-12-22T07:27:59.383] Pretraining Batch: [   1/  63] Loss: 1.24651
-[2026-12-22T07:27:59.799] Pretraining Batch: [  11/  63] Loss: 0.85296
-[2026-12-22T07:28:00.222] Pretraining Batch: [  21/  63] Loss: 1.18707
-[2026-12-22T07:28:00.639] Pretraining Batch: [  31/  63] Loss: 0.99215
-[2026-12-22T07:28:01.049] Pretraining Batch: [  41/  63] Loss: 0.82405
-[2026-12-22T07:28:01.466] Pretraining Batch: [  51/  63] Loss: 0.47237
-[2026-12-22T07:28:01.882] Pretraining Batch: [  61/  63] Loss: 0.63941
-[2026-12-22T07:28:02.139] Pretraining complete. Accuracy: 75.80000%
-[2026-12-22T07:28:03.121] Epoch: [1/3] Batch: [   1/  63] Loss: 0.87367
-[2026-12-22T07:28:08.655] Epoch: [1/3] Batch: [  11/  63] Loss: 0.44477
-[2026-12-22T07:28:14.122] Epoch: [1/3] Batch: [  21/  63] Loss: 0.57074
-[2026-12-22T07:28:19.781] Epoch: [1/3] Batch: [  31/  63] Loss: 0.65760
-[2026-12-22T07:28:25.589] Epoch: [1/3] Batch: [  41/  63] Loss: 0.39601
-[2026-12-22T07:28:31.510] Epoch: [1/3] Batch: [  51/  63] Loss: 0.39222
-[2026-12-22T07:28:37.506] Epoch: [1/3] Batch: [  61/  63] Loss: 0.55287
-[2026-12-22T07:28:47.080] Epoch: [1/3] Accuracy: 78.20000%
-[2026-12-22T07:28:47.679] Epoch: [2/3] Batch: [   1/  63] Loss: 0.58863
-[2026-12-22T07:28:53.761] Epoch: [2/3] Batch: [  11/  63] Loss: 0.41649
-[2026-12-22T07:29:00.926] Epoch: [2/3] Batch: [  21/  63] Loss: 0.48258
-[2026-12-22T07:29:06.868] Epoch: [2/3] Batch: [  31/  63] Loss: 0.25422
-[2026-12-22T07:29:13.375] Epoch: [2/3] Batch: [  41/  63] Loss: 0.86062
-[2026-12-22T07:29:19.703] Epoch: [2/3] Batch: [  51/  63] Loss: 0.79915
-[2026-12-22T07:29:25.109] Epoch: [2/3] Batch: [  61/  63] Loss: 0.51892
-[2026-12-22T07:29:34.360] Epoch: [2/3] Accuracy: 83.00000%
-[2026-12-22T07:29:34.960] Epoch: [3/3] Batch: [   1/  63] Loss: 0.78768
-[2026-12-22T07:29:40.186] Epoch: [3/3] Batch: [  11/  63] Loss: 0.30599
-[2026-12-22T07:29:45.471] Epoch: [3/3] Batch: [  21/  63] Loss: 0.53560
-[2026-12-22T07:29:51.410] Epoch: [3/3] Batch: [  31/  63] Loss: 0.28552
-[2026-12-22T07:29:57.065] Epoch: [3/3] Batch: [  41/  63] Loss: 0.41799
-[2026-12-22T07:30:03.202] Epoch: [3/3] Batch: [  51/  63] Loss: 0.24133
-[2026-12-22T07:30:09.418] Epoch: [3/3] Batch: [  61/  63] Loss: 0.60202
-[2026-12-22T07:30:19.425] Epoch: [3/3] Accuracy: 81.60000%
-[2026-12-22T07:30:19.425] Training complete.</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../basic_mnist_deq/">« Training a Simple MNIST Classifier using Deep Equilibrium Models</a><a class="docs-footer-nextpage" href="../../api/">API References »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 22 December 2026 07:30">Tuesday 22 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+[2026-12-22T14:28:24.615] warming up forward pass
+[2026-12-22T14:28:24.768] warming up backward pass
+[2026-12-22T14:28:28.332] warmup complete
+[2026-12-22T14:28:29.675] Training Model: deq with Solver: GeneralizedFirstOrderAlgorithm
+[2026-12-22T14:28:29.675] Pretrain with unrolling to a depth of 5
+[2026-12-22T14:28:32.434] Pretraining Batch: [   1/  63] Loss: 2.30415
+[2026-12-22T14:28:32.860] Pretraining Batch: [  11/  63] Loss: 2.30560
+[2026-12-22T14:28:33.386] Pretraining Batch: [  21/  63] Loss: 2.18392
+[2026-12-22T14:28:33.855] Pretraining Batch: [  31/  63] Loss: 1.71535
+[2026-12-22T14:28:34.286] Pretraining Batch: [  41/  63] Loss: 1.73859
+[2026-12-22T14:28:34.716] Pretraining Batch: [  51/  63] Loss: 1.24193
+[2026-12-22T14:28:35.145] Pretraining Batch: [  61/  63] Loss: 1.35060
+[2026-12-22T14:28:35.271] Pretraining Batch: [   1/  63] Loss: 1.24651
+[2026-12-22T14:28:35.738] Pretraining Batch: [  11/  63] Loss: 0.85296
+[2026-12-22T14:28:36.178] Pretraining Batch: [  21/  63] Loss: 1.18707
+[2026-12-22T14:28:36.603] Pretraining Batch: [  31/  63] Loss: 0.99215
+[2026-12-22T14:28:37.031] Pretraining Batch: [  41/  63] Loss: 0.82405
+[2026-12-22T14:28:37.457] Pretraining Batch: [  51/  63] Loss: 0.47237
+[2026-12-22T14:28:37.886] Pretraining Batch: [  61/  63] Loss: 0.63941
+[2026-12-22T14:28:38.157] Pretraining complete. Accuracy: 75.80000%
+[2026-12-22T14:28:39.211] Epoch: [1/3] Batch: [   1/  63] Loss: 0.87367
+[2026-12-22T14:28:44.572] Epoch: [1/3] Batch: [  11/  63] Loss: 0.44477
+[2026-12-22T14:28:49.943] Epoch: [1/3] Batch: [  21/  63] Loss: 0.57074
+[2026-12-22T14:28:55.504] Epoch: [1/3] Batch: [  31/  63] Loss: 0.65760
+[2026-12-22T14:29:01.229] Epoch: [1/3] Batch: [  41/  63] Loss: 0.39601
+[2026-12-22T14:29:07.087] Epoch: [1/3] Batch: [  51/  63] Loss: 0.39222
+[2026-12-22T14:29:12.970] Epoch: [1/3] Batch: [  61/  63] Loss: 0.55287
+[2026-12-22T14:29:22.422] Epoch: [1/3] Accuracy: 78.20000%
+[2026-12-22T14:29:23.009] Epoch: [2/3] Batch: [   1/  63] Loss: 0.58863
+[2026-12-22T14:29:28.907] Epoch: [2/3] Batch: [  11/  63] Loss: 0.41649
+[2026-12-22T14:29:35.770] Epoch: [2/3] Batch: [  21/  63] Loss: 0.48258
+[2026-12-22T14:29:41.514] Epoch: [2/3] Batch: [  31/  63] Loss: 0.25422
+[2026-12-22T14:29:47.728] Epoch: [2/3] Batch: [  41/  63] Loss: 0.86062
+[2026-12-22T14:29:53.737] Epoch: [2/3] Batch: [  51/  63] Loss: 0.79915
+[2026-12-22T14:29:58.907] Epoch: [2/3] Batch: [  61/  63] Loss: 0.51892
+[2026-12-22T14:30:07.761] Epoch: [2/3] Accuracy: 83.00000%
+[2026-12-22T14:30:08.339] Epoch: [3/3] Batch: [   1/  63] Loss: 0.78768
+[2026-12-22T14:30:13.372] Epoch: [3/3] Batch: [  11/  63] Loss: 0.30599
+[2026-12-22T14:30:18.450] Epoch: [3/3] Batch: [  21/  63] Loss: 0.53560
+[2026-12-22T14:30:24.227] Epoch: [3/3] Batch: [  31/  63] Loss: 0.28552
+[2026-12-22T14:30:29.786] Epoch: [3/3] Batch: [  41/  63] Loss: 0.41799
+[2026-12-22T14:30:35.776] Epoch: [3/3] Batch: [  51/  63] Loss: 0.24133
+[2026-12-22T14:30:41.796] Epoch: [3/3] Batch: [  61/  63] Loss: 0.60202
+[2026-12-22T14:30:51.414] Epoch: [3/3] Accuracy: 81.60000%
+[2026-12-22T14:30:51.414] Training complete.</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../basic_mnist_deq/">« Training a Simple MNIST Classifier using Deep Equilibrium Models</a><a class="docs-footer-nextpage" href="../../api/">API References »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 22 December 2026 14:31">Tuesday 22 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
