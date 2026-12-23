@@ -25,7 +25,7 @@ st_.layer_2.solution</code></pre><pre class="documenter-example-output"><code cl
  * Steady State: Float32[-0.219407 0.637479 -0.744241; 1.50412 -0.962679 3.12426]
  * Residual: Float32[-2.98023f-8 0.0 0.0; -1.19209f-7 -5.96046f-8 -2.38419f-7]
  * Jacobian Loss: 0.0
- * NFE: 1</code></pre><pre><code class="language-julia hljs">gs = only(Zygote.gradient(p -&gt; sum(abs2, first(model(x, p, st)) .- y), ps))</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">(layer_1 = (weight = Float32[-4.6991577 -8.227607; -13.163299 -20.531273], bias = Float32[-11.837177, -31.839567]), layer_2 = (model = (layer_1 = (weight = Float32[15.304647 -58.91056; -21.82917 81.715385],), layer_2 = (weight = Float32[17.718 3.5711858; -23.398731 -5.474849],)), init = nothing))</code></pre><h2 id="Citation"><a class="docs-heading-anchor" href="#Citation">Citation</a><a id="Citation-1"></a><a class="docs-heading-anchor-permalink" href="#Citation" title="Permalink"></a></h2><p>If you are using this project for research or other academic purposes, consider citing our paper:</p><pre><code class="language-bibtex hljs">@article{pal2022continuous,
+ * NFE: 1</code></pre><pre><code class="language-julia hljs">gs = only(Zygote.gradient(p -&gt; sum(abs2, first(model(x, p, st)) .- y), ps))</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">(layer_1 = (weight = Float32[-4.6991577 -8.227607; -13.163299 -20.531273], bias = Float32[-11.837177, -31.839567]), layer_2 = (model = (layer_1 = (weight = Float32[15.304647 -58.910557; -21.82917 81.715385],), layer_2 = (weight = Float32[17.718 3.5711858; -23.398731 -5.474849],)), init = nothing))</code></pre><h2 id="Citation"><a class="docs-heading-anchor" href="#Citation">Citation</a><a id="Citation-1"></a><a class="docs-heading-anchor-permalink" href="#Citation" title="Permalink"></a></h2><p>If you are using this project for research or other academic purposes, consider citing our paper:</p><pre><code class="language-bibtex hljs">@article{pal2022continuous,
   title={Continuous Deep Equilibrium Models: Training Neural ODEs Faster by Integrating Them to Infinity},
   author={Pal, Avik and Edelman, Alan and Rackauckas, Christopher},
   booktitle={2023 IEEE High Performance Extreme Computing Conference (HPEC)}, 
@@ -34,7 +34,7 @@ st_.layer_2.solution</code></pre><pre class="documenter-example-output"><code cl
   <span class="sgr90">[6748aba7] </span>DeepEquilibriumNetworks v2.8.3 `~/_work/DeepEquilibriumNetworks.jl/DeepEquilibriumNetworks.jl`
   <span class="sgr90">[e30172f5] </span>Documenter v1.20.0
   <span class="sgr90">[daee34ce] </span>DocumenterCitations v1.5.0
-  <span class="sgr90">[7ed4a6bd] </span>LinearSolve v5.22.0
+  <span class="sgr90">[7ed4a6bd] </span>LinearSolve v5.23.1
   <span class="sgr90">[b2108857] </span>Lux v1.33.0
   <span class="sgr90">[d0bbae9a] </span>LuxCUDA v0.3.7
   <span class="sgr90">[eb30cadb] </span>MLDatasets v0.7.22
@@ -47,7 +47,7 @@ st_.layer_2.solution</code></pre><pre class="documenter-example-output"><code cl
   <span class="sgr90">[1ed8b502] </span>SciMLSensitivity v7.119.17
   <span class="sgr90">[efcf1570] </span>Setfield v1.2.0
   <span class="sgr90">[9672c7b4] </span>SteadyStateDiffEq v2.19.1
-  <span class="sgr90">[e88e6eb3] </span>Zygote v0.7.22
+  <span class="sgr90">[e88e6eb3] </span>Zygote v0.7.23
   <span class="sgr90">[ade2ca70] </span>Dates v1.11.0
   <span class="sgr90">[de0858da] </span>Printf v1.11.0
   <span class="sgr90">[9a3f8284] </span>Random v1.11.0</code></pre></details><details><summary>and using this machine and Julia version.</summary><pre class="documenter-example-output"><code class="nohighlight hljs ansi">Julia Version 1.13.5
@@ -56,9 +56,9 @@ Build Info:
   Official https://julialang.org release
 Platform Info:
   OS: Linux (x86_64-linux-gnu)
-  CPU: 112 × AMD EPYC 7663 56-Core Processor
+  CPU: 128 × AMD EPYC 9354 32-Core Processor
   WORD_SIZE: 64
-  LLVM: libLLVM-20.1.8 (ORCJIT, znver3)
+  LLVM: libLLVM-20.1.8 (ORCJIT, znver4)
   GC: Built with stock GC
 Threads: 1 default, 1 interactive, 1 GC (on 4 virtual cores)
 Environment:
@@ -134,7 +134,7 @@ Environment:
   <span class="sgr90">[e30172f5] </span>Documenter v1.20.0
   <span class="sgr90">[daee34ce] </span>DocumenterCitations v1.5.0
   <span class="sgr90">[4e289a0a] </span>EnumX v1.0.7
-  <span class="sgr90">[7da242da] </span>Enzyme v0.13.227
+  <span class="sgr90">[7da242da] </span>Enzyme v0.13.228
   <span class="sgr90">[f151be2c] </span>EnzymeCore v0.8.30
   <span class="sgr90">[e2ba6199] </span>ExprTools v0.1.11
   <span class="sgr90">[21656369] </span>ExpressionExplorer v1.1.6
@@ -152,7 +152,7 @@ Environment:
   <span class="sgr90">[069b7b12] </span>FunctionWrappers v1.1.3
   <span class="sgr90">[77dc65aa] </span>FunctionWrappersWrappers v1.13.1
   <span class="sgr90">[d9f16b24] </span>Functors v0.5.5
-  <span class="sgr90">[0c68f7d7] </span>GPUArrays v12.4.0
+  <span class="sgr90">[0c68f7d7] </span>GPUArrays v12.5.0
   <span class="sgr90">[46192b85] </span>GPUArraysCore v0.2.2
   <span class="sgr90">[61eb1bfa] </span>GPUCompiler v2.32.0
   <span class="sgr90">[096a3bc2] </span>GPUToolbox v3.10.1
@@ -185,8 +185,8 @@ Environment:
 <span class="sgr32">⌃</span> <span class="sgr90">[63c18a36] </span>KernelAbstractions v0.10.9
 <span class="sgr33">⌅</span> <span class="sgr90">[4ee993da] </span>KernelInterface v0.4.7
   <span class="sgr90">[ba0b0d4f] </span>Krylov v0.10.13
-  <span class="sgr90">[2faa5264] </span>LHLFactorization v2.5.0
-  <span class="sgr90">[929cbde3] </span>LLVM v10.12.0
+  <span class="sgr90">[2faa5264] </span>LHLFactorization v2.6.0
+  <span class="sgr90">[929cbde3] </span>LLVM v10.13.0
   <span class="sgr90">[8b046642] </span>LLVMLoopInfo v1.0.0
   <span class="sgr90">[11f193de] </span>LMDB v3.0.2
   <span class="sgr90">[b964fa9f] </span>LaTeXStrings v1.4.1
@@ -194,7 +194,7 @@ Environment:
   <span class="sgr90">[21706172] </span>LazyJLLWrappers v1.2.7
   <span class="sgr90">[8cdb02fc] </span>LazyModules v0.3.1
   <span class="sgr90">[87fe0de2] </span>LineSearch v0.1.22
-  <span class="sgr90">[7ed4a6bd] </span>LinearSolve v5.22.0
+  <span class="sgr90">[7ed4a6bd] </span>LinearSolve v5.23.1
   <span class="sgr90">[2ab3a3ac] </span>LogExpFunctions v1.0.6
   <span class="sgr90">[e6f89c97] </span>LoggingExtras v1.3.0
   <span class="sgr90">[b2108857] </span>Lux v1.33.0
@@ -221,7 +221,7 @@ Environment:
   <span class="sgr90">[423072a2] </span>NVVM v0.1.1
   <span class="sgr90">[77ba4419] </span>NaNMath v1.2.0
   <span class="sgr90">[8913a72c] </span>NonlinearSolve v4.34.0
-  <span class="sgr90">[be0214bd] </span>NonlinearSolveBase v2.58.1
+  <span class="sgr90">[be0214bd] </span>NonlinearSolveBase v2.58.2
   <span class="sgr90">[5959db7a] </span>NonlinearSolveFirstOrder v2.11.2
   <span class="sgr90">[9a2c21bd] </span>NonlinearSolveQuasiNewton v1.17.2
   <span class="sgr90">[26075421] </span>NonlinearSolveSpectralMethods v1.9.1
@@ -232,17 +232,17 @@ Environment:
 <span class="sgr33">⌅</span> <span class="sgr90">[bac558e1] </span>OrderedCollections v1.8.2
   <span class="sgr90">[1dea7af3] </span>OrdinaryDiffEq v7.8.3
   <span class="sgr90">[89bda076] </span>OrdinaryDiffEqAdamsBashforthMoulton v2.3.1
-  <span class="sgr90">[6ad6398a] </span>OrdinaryDiffEqBDF v2.6.1
+  <span class="sgr90">[6ad6398a] </span>OrdinaryDiffEqBDF v2.6.2
   <span class="sgr90">[bbf590c4] </span>OrdinaryDiffEqCore v4.23.1
   <span class="sgr90">[50262376] </span>OrdinaryDiffEqDefault v2.6.3
-  <span class="sgr90">[4302a76b] </span>OrdinaryDiffEqDifferentiation v3.16.1
+  <span class="sgr90">[4302a76b] </span>OrdinaryDiffEqDifferentiation v3.16.2
   <span class="sgr90">[1344f307] </span>OrdinaryDiffEqLowOrderRK v2.5.1
   <span class="sgr90">[127b3ac7] </span>OrdinaryDiffEqNonlinearSolve v2.13.0
-  <span class="sgr90">[43230ef6] </span>OrdinaryDiffEqRosenbrock v2.9.2
+  <span class="sgr90">[43230ef6] </span>OrdinaryDiffEqRosenbrock v2.9.3
   <span class="sgr90">[b4bd8bb3] </span>OrdinaryDiffEqRosenbrockTableaus v2.4.2
   <span class="sgr90">[2d112036] </span>OrdinaryDiffEqSDIRK v2.11.1
   <span class="sgr90">[b1df2697] </span>OrdinaryDiffEqTsit5 v2.2.1
-  <span class="sgr90">[79d7bb75] </span>OrdinaryDiffEqVerner v2.5.2
+  <span class="sgr90">[79d7bb75] </span>OrdinaryDiffEqVerner v2.5.3
   <span class="sgr90">[90014a1f] </span>PDMats v0.11.41
   <span class="sgr90">[5432bcbf] </span>PaddedViews v0.5.12
 <span class="sgr33">⌅</span> <span class="sgr90">[69de0a69] </span>Parsers v2.8.11
@@ -255,7 +255,7 @@ Environment:
   <span class="sgr90">[21216c6a] </span>Preferences v1.6.1
   <span class="sgr90">[08abe8d2] </span>PrettyTables v3.5.1
   <span class="sgr90">[43287f4e] </span>PtrArrays v1.4.0
-  <span class="sgr90">[0c0d3e7f] </span>PureKLU v1.7.2
+  <span class="sgr90">[0c0d3e7f] </span>PureKLU v1.8.0
   <span class="sgr90">[1fd47b50] </span>QuadGK v2.11.3
   <span class="sgr90">[74087812] </span>Random123 v1.7.1
   <span class="sgr90">[e6cf234a] </span>RandomNumbers v1.6.0
@@ -268,12 +268,12 @@ Environment:
   <span class="sgr90">[ae029012] </span>Requires v1.3.1
   <span class="sgr90">[ae5879a3] </span>ResettableStacks v1.4.1
   <span class="sgr90">[9fe22ead] </span>RespecializeParams v1.3.1
-  <span class="sgr90">[37e2e3b7] </span>ReverseDiff v1.18.15
+  <span class="sgr90">[37e2e3b7] </span>ReverseDiff v1.18.16
   <span class="sgr90">[79098fc4] </span>Rmath v0.9.0
   <span class="sgr90">[f2b01f46] </span>Roots v3.0.18
   <span class="sgr90">[7e49a35a] </span>RuntimeGeneratedFunctions v0.5.28
   <span class="sgr90">[71d1d633] </span>SPIRVIntrinsics v1.6.2
-  <span class="sgr90">[0bca4576] </span>SciMLBase v3.63.0
+  <span class="sgr90">[0bca4576] </span>SciMLBase v3.63.1
   <span class="sgr90">[19f34311] </span>SciMLJacobianOperators v0.1.21
   <span class="sgr90">[a6db7da4] </span>SciMLLogging v2.1.1
   <span class="sgr90">[c0aeaf25] </span>SciMLOperators v1.30.7
@@ -293,7 +293,7 @@ Environment:
   <span class="sgr90">[dc90abb0] </span>SparseInverseSubset v0.1.3
   <span class="sgr90">[0a514795] </span>SparseMatrixColorings v0.4.30
   <span class="sgr90">[276daf66] </span>SpecialFunctions v2.9.2
-<span class="sgr33">⌅</span> <span class="sgr90">[d9f839d0] </span>SpecializedDeepcopy v0.2.2
+<span class="sgr33">⌅</span> <span class="sgr90">[d9f839d0] </span>SpecializedDeepcopy v0.2.3
   <span class="sgr90">[cae243ae] </span>StackViews v0.1.2
   <span class="sgr90">[aedffcd0] </span>Static v1.4.7
   <span class="sgr90">[90137ffa] </span>StaticArrays v1.9.26
@@ -331,7 +331,7 @@ Environment:
   <span class="sgr90">[76eceee3] </span>WorkerUtilities v1.6.1
   <span class="sgr90">[ddb6d928] </span>YAML v0.4.18
   <span class="sgr90">[a5390f91] </span>ZipFile v0.10.1
-  <span class="sgr90">[e88e6eb3] </span>Zygote v0.7.22
+  <span class="sgr90">[e88e6eb3] </span>Zygote v0.7.23
   <span class="sgr90">[700de1a5] </span>ZygoteRules v0.2.8
   <span class="sgr90">[182d3088] </span>cuBLAS v6.6.0
   <span class="sgr90">[02a925ec] </span>cuDNN v6.6.0
@@ -446,4 +446,4 @@ Environment:
   <span class="sgr90">[8e850ede] </span>nghttp2_jll v1.70.0+0
   <span class="sgr90">[3f19e933] </span>p7zip_jll v17.8.5+0
 <span class="sgr36"><span class="sgr1">Info</span></span> Packages marked with <span class="sgr32">⌃</span> and <span class="sgr33">⌅</span> have new versions available. Those with <span class="sgr32">⌃</span> may be upgradable, but those with <span class="sgr33">⌅</span> are restricted by compatibility constraints from upgrading. To see why use `status --outdated -m`
-<span class="sgr36"><span class="sgr1">Info</span></span> Packages marked with <span class="sgr33">[deprecated]</span> are no longer maintained. Use `status --deprecated -m` to see more information.</code></pre></details><p>You can also download the <a href="https://github.com/SciML/DeepEquilibriumNetworks.jl/tree/gh-pages/v2.8.3/assets/Manifest.toml">manifest</a> file and the <a href="https://github.com/SciML/DeepEquilibriumNetworks.jl/tree/gh-pages/v2.8.3/assets/Project.toml">project</a> file.</p></article><nav class="docs-footer"><a class="docs-footer-nextpage" href="tutorials/basic_mnist_deq/">Training a Simple MNIST Classifier using Deep Equilibrium Models »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 22 December 2026 14:31">Tuesday 22 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+<span class="sgr36"><span class="sgr1">Info</span></span> Packages marked with <span class="sgr33">[deprecated]</span> are no longer maintained. Use `status --deprecated -m` to see more information.</code></pre></details><p>You can also download the <a href="https://github.com/SciML/DeepEquilibriumNetworks.jl/tree/gh-pages/v2.8.3/assets/Manifest.toml">manifest</a> file and the <a href="https://github.com/SciML/DeepEquilibriumNetworks.jl/tree/gh-pages/v2.8.3/assets/Project.toml">project</a> file.</p></article><nav class="docs-footer"><a class="docs-footer-nextpage" href="tutorials/basic_mnist_deq/">Training a Simple MNIST Classifier using Deep Equilibrium Models »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Wednesday 23 December 2026 04:08">Wednesday 23 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
