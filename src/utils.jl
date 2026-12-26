@@ -45,11 +45,7 @@ end
 check_unrolled_mode(::Val{d}) where {d} = Val(d ≥ 1)
 check_unrolled_mode(st::NamedTuple) = check_unrolled_mode(st.fixed_depth)
 
-get_unrolled_depth(::Val{d}) where {d} = d
-get_unrolled_depth(st::NamedTuple) = get_unrolled_depth(st.fixed_depth)
-
 CRC.@non_differentiable check_unrolled_mode(::Any)
-CRC.@non_differentiable get_unrolled_depth(::Any)
 
 get_nfe(sol::ODESolution) = get_nfe(sol.stats)
 function get_nfe(sol::NonlinearSolution)
