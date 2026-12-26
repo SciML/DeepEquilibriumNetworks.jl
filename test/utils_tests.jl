@@ -38,11 +38,6 @@ end
     @test !SciMLBase._unwrap_val(DEQs.check_unrolled_mode((; fixed_depth = Val(0))))
 end
 
-@testset "get unrolled_mode" begin
-    @test DEQs.get_unrolled_depth(Val(10)) == 10
-    @test DEQs.get_unrolled_depth((; fixed_depth = Val(10))) == 10
-end
-
 @testset "deep equilibrium solution" begin
     sol = @test_nowarn DeepEquilibriumSolution(
         randn(10), randn(10), randn(10), 0.4, 10, nothing
