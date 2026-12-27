@@ -27,9 +27,7 @@ pass `nimages=250` so both solver examples fit the CPU documentation build budge
 `train_model` defaults to 2500 images for a longer run. With 250 images (200 train,
 50 test) the final accuracies are low and vary widely between runs, so treat them as a
 demonstration of the mechanics. At 2500 images the Newton-Krylov example reached 71-85%
-across 5 seeds, while the `VCAB3` example is unreliable on this task, with accuracy
-collapses and very long runs (see
-[issue #259](https://github.com/SciML/DeepEquilibriumNetworks.jl/issues/259)).
+across 5 seeds.
 
 ```@example basic_mnist_deq
 function loadmnist(batchsize, train_split; nimages)
@@ -75,8 +73,9 @@ function construct_model(solver; model_type::Symbol=:deq)
         init = missing
     end
 
+    maxiters = solver isa VCAB3 ? 100 : 10
     deq = DeepEquilibriumNetwork(deq_model, solver; init, verbose=false,
-        linsolve_kwargs=(; maxiters=10), maxiters=10)
+        linsolve_kwargs=(; maxiters=10), maxiters)
 
     classifier = Chain(GroupNorm(64, 64, relu), GlobalMeanPool(), FlattenLayer(), Dense(64, 10))
 
@@ -130,7 +129,8 @@ function train_model(solver, model_type; nimages=2500)
 
     train_dataloader, test_dataloader = loadmnist(32, 0.8; nimages) |> gdev
 
-    tstate = Training.TrainState(model, ps, st, Adam(0.0005))
+    learning_rate = solver isa VCAB3 ? 0.00025 : 0.0005
+    tstate = Training.TrainState(model, ps, st, Adam(learning_rate))
 
     @printf "[%s] Training Model: %s with Solver: %s\n" string(now()) model_type nameof(typeof(solver))
 
@@ -181,10 +181,10 @@ train_model(NewtonRaphson(; linsolve=KrylovJL_GMRES()), :regdeq; nimages=250);
 nothing # hide
 ```
 
-We can also train a continuous DEQ by passing in an ODE solver. Here we will use `VCAB3()`
-which tend to be quite fast for continuous Neural Network problems.
-Its `Interrupted. Larger maxiters is needed` warnings are a known behavior in this example,
-tracked in [issue #259](https://github.com/SciML/DeepEquilibriumNetworks.jl/issues/259).
+We can also train a continuous DEQ by passing in an ODE solver. The `VCAB3()` example
+allows up to 100 solver iterations and uses a smaller Adam learning rate. The extra
+iterations give the ODE solver more room to reach equilibrium, and the smaller
+parameter updates help keep the equilibrium solves stable during training.
 
 ```@example basic_mnist_deq
 train_model(VCAB3(), :deq; nimages=250);
