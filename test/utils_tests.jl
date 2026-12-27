@@ -22,6 +22,38 @@ using ChainRulesCore: ChainRulesCore as CRC
     end
 end
 
+@testset "split_and_reshape tuple" begin
+    for (_, aType, _, _) in MODES
+        x1 = aType(fill(1.0f0, 1, 4))
+        x2 = aType(fill(2.0f0, 2, 4))
+        x3 = aType(fill(3.0f0, 2, 1, 4))
+        x4 = aType(fill(4.0f0, 4))
+        x = (x1, x2, x3, x4)
+        y = aType(repeat(Float32[1, 2, 2, 3, 3, 4], 1, 4))
+
+        @test (@inferred DEQs.split_and_reshape(y, ())) == Union{}[]
+        @test (@inferred DEQs.split_and_reshape(y, (x1,))) == [x1]
+        y2 = copy(view(y, 1:3, :))
+        @test (@inferred DEQs.split_and_reshape(y2, (x1, x2))) == [x1, x2]
+        @test DEQs.split_and_reshape(y2, [x1, x2]) == [x1, x2]
+        @test DEQs.split_and_reshape(y, x) == [x...]
+        @test DEQs.split_and_reshape(y, (aType(zeros(Float32, 0, 4)), x1)) ==
+            [aType(zeros(Float32, 0, 4)), x1]
+        @test_throws DimensionMismatch DEQs.split_and_reshape(y, (aType(zeros(Float32, 6)),))
+        @test_throws BoundsError DEQs.split_and_reshape(y2, (x2, x2))
+        @jet DEQs.split_and_reshape(y, x)
+
+        y_copy = copy(y)
+        split = DEQs.split_and_reshape(y_copy, x)
+        fill!(y_copy, 0)
+        @test split == [x...]
+
+        scales = (x1, x2, x3, aType(fill(4.0f0, 1, 4)))
+        dx = only(Zygote.gradient(xs -> sum(abs2, DEQs.flatten_vcat(xs)), scales))
+        @test dx == map(xi -> 2 .* xi, scales)
+    end
+end
+
 @testset "flatten_vcat rrule with thunked cotangent" begin
     x = (ones(Float32, 4, 3), fill(0.5f0, 2, 3))
     y, pb = CRC.rrule(DEQs.flatten_vcat, x)
