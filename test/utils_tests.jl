@@ -22,6 +22,36 @@ using ChainRulesCore: ChainRulesCore as CRC
     end
 end
 
+@testset "flatten_vcat" begin
+    for (_, aType, _, _) in MODES
+        x1 = aType(fill(1.0f0, 1, 2))
+        x2 = aType(fill(2.0f0, 2, 2))
+        x3 = aType(fill(3.0f0, 1, 2))
+        x4 = aType(fill(4.0f0, 1, 2))
+        x = (x1, x2, x3, x4)
+        @test (@inferred DEQs.flatten_vcat((x1,))) === x1
+        @test (@inferred DEQs.flatten_vcat((x1, x2))) == aType(Float32[1 1; 2 2; 2 2])
+        @test (@inferred DEQs.flatten_vcat(x)) == aType(Float32[1 1; 2 2; 2 2; 3 3; 4 4])
+        @test DEQs.flatten_vcat(collect(x)) == aType(Float32[1 1; 2 2; 2 2; 3 3; 4 4])
+        y1 = DEQs.flatten_vcat([x1])
+        @test y1 == x1
+        @test (y1 === x1) == (mapreduce(identity, vcat, [x1]) === x1)
+        @test_throws DimensionMismatch DEQs.flatten_vcat((x1, aType(ones(Float32, 1, 3))))
+        @jet DEQs.flatten_vcat(x)
+
+        dx = only(Zygote.gradient(xs -> sum(abs2, DEQs.flatten_vcat(xs)), x))
+        @test dx == map(xi -> 2 .* xi, x)
+    end
+
+    @test_throws ArgumentError DEQs.flatten_vcat(())
+    @test_throws ArgumentError DEQs.flatten_vcat(Matrix{Float32}[])
+    @test (@inferred DEQs.flatten_vcat((Float32[1, 2],))) == Float32[1; 2;;]
+    x = (fill(2^24 + 1, 1, 1), zeros(Float32, 1, 1), zeros(Float64, 1, 1))
+    y = DEQs.flatten_vcat(x)
+    @test eltype(y) === Float64
+    @test y == Float64[16_777_216; 0; 0;;]
+end
+
 @testset "flatten_vcat rrule with thunked cotangent" begin
     x = (ones(Float32, 4, 3), fill(0.5f0, 2, 3))
     y, pb = CRC.rrule(DEQs.flatten_vcat, x)
