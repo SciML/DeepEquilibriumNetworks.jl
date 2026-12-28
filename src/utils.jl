@@ -18,6 +18,18 @@ end
 split_and_reshape(x::AbstractMatrix, ::Nothing, ::Nothing) = x
 split_and_reshape(x::AbstractArray, ::Nothing, ::Nothing) = x
 
+function split_and_reshape(y::AbstractMatrix, x::Tuple)
+    shapes = map(size, x)
+    szs = map(shape -> prod(shape[1:(end - 1)]), shapes)
+    offsets = cumsum((0, szs...))
+    return collect(
+        map(
+            (shape, lo, hi) -> copy(reshape(view(y, (lo + 1):hi, :), shape)),
+            shapes, offsets[1:(end - 1)], offsets[2:end]
+        )
+    )
+end
+
 function split_and_reshape(y::AbstractMatrix, x)
     szs = [prod(size(xᵢ)[1:(end - 1)]) for xᵢ in x]
     counters = vcat(0, cumsum(szs)[1:(end - 1)])
