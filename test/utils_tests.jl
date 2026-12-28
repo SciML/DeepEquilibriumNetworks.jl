@@ -29,7 +29,14 @@ end
         x3 = aType(fill(3.0f0, 1, 2))
         x4 = aType(fill(4.0f0, 1, 2))
         x = (x1, x2, x3, x4)
-        @test (@inferred DEQs.flatten_vcat((x1,))) === x1
+        for single in (x1, view(x1, :, :))
+            inputs = (single,)
+            expected = mapreduce(DEQs.flatten, vcat, inputs)
+            actual = @inferred DEQs.flatten_vcat(inputs)
+            @test actual == expected
+            @test typeof(actual) === typeof(expected)
+            @test (actual === single) == (expected === single)
+        end
         @test (@inferred DEQs.flatten_vcat((x1, x2))) == aType(Float32[1 1; 2 2; 2 2])
         @test (@inferred DEQs.flatten_vcat(x)) == aType(Float32[1 1; 2 2; 2 2; 3 3; 4 4])
         @test DEQs.flatten_vcat(collect(x)) == aType(Float32[1 1; 2 2; 2 2; 3 3; 4 4])
@@ -50,6 +57,12 @@ end
     y = DEQs.flatten_vcat(x)
     @test eltype(y) === Float64
     @test y == Float64[16_777_216; 0; 0;;]
+end
+
+@testset "flatten_vcat allocations" begin
+    x = ntuple(i -> fill(Float32(i), 64, 16), 16)
+    out = DEQs.flatten_vcat(x)
+    @test (@allocated DEQs.flatten_vcat(x)) < 2 * sizeof(out)
 end
 
 @testset "flatten_vcat rrule with thunked cotangent" begin

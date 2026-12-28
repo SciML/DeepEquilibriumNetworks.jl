@@ -29,7 +29,6 @@ flatten(x::AbstractVector) = reshape(x, length(x), 1)
 flatten(x::AbstractMatrix) = x
 flatten(x::AbstractArray) = reshape(x, :, size(x, ndims(x)))
 
-flatten_vcat(x::Tuple{Any}) = flatten(first(x))
 flatten_vcat(x::Tuple{A, A, Vararg{A}}) where {A <: DenseArray} = vcat(map(flatten, x)...)
 # Mixing element types can round values at intermediate concatenations.
 flatten_vcat(x) = mapreduce(flatten, vcat, x)
