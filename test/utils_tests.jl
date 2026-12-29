@@ -50,8 +50,13 @@ end
         @test dx == map(xi -> 2 .* xi, x)
     end
 
-    @test_throws ArgumentError DEQs.flatten_vcat(())
-    @test_throws ArgumentError DEQs.flatten_vcat(Matrix{Float32}[])
+    if VERSION < v"1.11"
+        @test_throws MethodError DEQs.flatten_vcat(())
+        @test_throws MethodError DEQs.flatten_vcat(Matrix{Float32}[])
+    else
+        @test_throws ArgumentError DEQs.flatten_vcat(())
+        @test_throws ArgumentError DEQs.flatten_vcat(Matrix{Float32}[])
+    end
     @test (@inferred DEQs.flatten_vcat((Float32[1, 2],))) == Float32[1; 2;;]
     x = (fill(2^24 + 1, 1, 1), zeros(Float32, 1, 1), zeros(Float64, 1, 1))
     y = DEQs.flatten_vcat(x)
