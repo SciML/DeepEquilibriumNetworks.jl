@@ -38,8 +38,11 @@ using PrecompileTools: @compile_workload, @setup_workload
         # Precompile split_and_reshape with Nothing
         _ = split_and_reshape(x, nothing, nothing)
 
-        # Precompile with fixed depth (unrolled mode)
+        # Precompile with fixed depth (unrolled mode), including a forward pass.
+        # The documented Newton / Zygote paths live in package extensions because
+        # NonlinearSolve and Zygote are not hard dependencies.
         st_unrolled = LuxCore.update_state(st, :fixed_depth, Val(2))
         _ = check_unrolled_mode(st_unrolled)
+        _ = model(x, ps, st_unrolled)
     end
 end
